@@ -1,0 +1,30 @@
+
+@inherits LayoutComponentBase
+
+<a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
+<header class="site-header">
+
+    <a href="" class="site-logo">
+        EventEase
+    </a>
+
+    <navmenu/>
+
+</header>
+
+<main id="main-content"
+      class="main-content"
+      tabindex="-1">
+
+    @Body
+
+</main>
+
+<footer class="site-footer">
+
+    <p>&copy; @DateTime.Now.Year EventEase</p>
+
+</footer>

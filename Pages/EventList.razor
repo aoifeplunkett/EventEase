@@ -1,0 +1,33 @@
+
+@page "/events"
+
+@using EventEase.Models
+@using EventEase.Services
+@using EventEase.Components
+
+@inject EventService EventService
+
+<PageTitle>Browse Events</PageTitle>
+
+<h1>Upcoming Events</h1>
+
+<p>Browse our corporate and social events.</p>
+
+<div class="event-grid">
+
+    @foreach (var item in events)
+    {
+        <EventCard @key="item.Id"
+                   EventData="item" />
+    }
+
+</div>
+
+@code {
+    private List<Event> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetEvents();
+    }
+}

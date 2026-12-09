@@ -1,0 +1,94 @@
+
+@page "/register/{Id:int}"
+
+@using EventEase.Models
+@using EventEase.Services
+@using System.ComponentModel.DataAnnotations
+
+@inject EventService EventService
+
+<PageTitle>Event Registration</PageTitle>
+
+<h1>Event Registration</h1>
+
+@if (selectedEvent is null)
+{
+    <p>Event not found.</p>
+}
+else
+{
+    <h2>@selectedEvent.Name</h2>
+
+    @if (registered)
+    {
+        <p role="status">
+            Thank you, @registration.Name!
+            Your registration is complete.
+        </p>
+    }
+    else
+    {
+        <EditForm Model="registration"
+                  OnValidSubmit="RegisterEvent">
+
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="mb-3">
+                <label for="name">Full Name</label>
+
+                <InputText id="name"
+                           class="form-control"
+                           @bind-Value="registration.Name" />
+            </div>
+
+            <div class="mb-3">
+                <label for="email">Email Address</label>
+
+                <InputText id="email"
+                           type="email"
+                           class="form-control"
+                           @bind-Value="registration.Email" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Submit Registration
+            </button>
+
+        </EditForm>
+    }
+}
+
+<a href="/events">Back to Events</a>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Event? selectedEvent;
+    private RegistrationModel registration = new();
+    private bool registered = false;
+
+    protected override void OnParametersSet()
+    {
+        selectedEvent = EventService.GetEventById(Id);
+        registration = new();
+        registered = false;
+    }
+
+    private void RegisterEvent()
+    {
+        registered = true;
+    }
+
+    public class RegistrationModel
+    {
+        [Required]
+        public string Name { get; set; } = string.Empty;
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty;
+    }
+}

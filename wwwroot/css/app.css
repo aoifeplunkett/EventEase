@@ -1,0 +1,164 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #24334a;
+    line-height: 1.6;
+}
+
+.site-header {
+    background-color: #24334a;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.site-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.site-header nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+.site-header nav a.active {
+    text-decoration: underline;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 20px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    background-color: #24334a;
+    color: white;
+}
+
+:focus-visible {
+    outline: 3px solid #5478d4;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Accessibility improvements */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #24334a;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+:focus-visible {
+    outline: 3px solid #3454a4;
+    outline-offset: 4px;
+}
+
+.site-header :focus-visible {
+    outline-color: #ffffff;
+}
+
+.validation-message,
+.validation-errors {
+    color: #b00020;
+}
+
+input, button, select {
+    font-size: 1rem;
+}
+
+button, summary {
+    cursor: pointer;
+}
+
+button, .btn, input {
+    min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: #3454a4;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: #555555;
+    color: #ffffff;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #777777;
+    border-radius: 6px;
+}
+
+.mb-3 {
+    margin-bottom: 16px;
+}

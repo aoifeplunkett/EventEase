@@ -1,0 +1,71 @@
+
+@using EventEase.Models
+
+@if (EventData is not null)
+{
+    <article class="event-card">
+
+        <h2>@EventData.Name</h2>
+
+        <p>
+            <strong>Date:</strong>
+            <time datetime="@EventData.Date.ToString("yyyy-MM-dd")">
+                @EventData.Date.ToString("MMMM dd, yyyy")
+            </time>
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            @EventData.Location
+        </p>
+
+        <a href="@($"events/{EventData.Id}")"
+           aria-label="@($"View details for {EventData.Name}")">
+            View Details
+        </a>
+
+        <a href="@($"register/{EventData.Id}")"
+           aria-label="@($"Register for {EventData.Name}")">
+            Register
+        </a>
+
+        <details>
+            <summary>Edit Event</summary>
+
+            <label>
+                Event Name
+                <input type="text"
+                       required
+                       @bind="EventData.Name"
+                       @bind:event="oninput" />
+            </label>
+
+            <label>
+                Event Date
+                <input type="date"
+                       required
+                       @bind="EventData.Date" />
+            </label>
+
+            <label>
+                Location
+                <input type="text"
+                       required
+                       @bind="EventData.Location"
+                       @bind:event="oninput" />
+            </label>
+
+        </details>
+
+    </article>
+}
+else
+{
+    <p role="status">Event information is unavailable.</p>
+}
+
+@code {
+    [Parameter]
+    [EditorRequired]
+    public Event? EventData { get; set; }
+}

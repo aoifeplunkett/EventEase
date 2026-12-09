@@ -1,0 +1,56 @@
+
+.event-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.event-card h2 {
+    color: #24334a;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.event-card p {
+    color: #444444;
+    margin-bottom: 10px;
+}
+
+.event-card a {
+    display: inline-block;
+    background-color: #3454a4;
+    color: white;
+    padding: 10px 16px;
+    margin: 8px 8px 8px 0;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.event-card a:hover {
+    background-color: #243b75;
+}
+
+.event-card details {
+    margin-top: 16px;
+}
+
+.event-card label {
+    display: block;
+    margin-top: 12px;
+}
+
+.event-card input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #777777;
+    border-radius: 5px;
+}
+
+.event-card :focus-visible {
+    outline: 3px solid #3454a4;
+    outline-offset: 3px;
+}
