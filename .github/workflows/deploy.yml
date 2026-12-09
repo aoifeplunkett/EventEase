@@ -1,0 +1,74 @@
+
+name: Deploy EventEase to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore EventEase.csproj
+
+      - name: Build application
+        run: dotnet build EventEase.csproj --configuration Release --no-restore
+
+      - name: Publish application
+        run: dotnet publish EventEase.csproj --configuration Release --output publish
+
+      - name: Update base path
+        run: |
+          sed -i 's|<base href="/" />|<base href="/EventEase/" />|g' publish/wwwroot/index.html
+
+      - name: Configure Blazor routing
+        run: cp publish/wwwroot/index.html publish/wwwroot/404.html
+
+      - name: Disable Jekyll
+        run: touch publish/wwwroot/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload published application
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: publish/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
